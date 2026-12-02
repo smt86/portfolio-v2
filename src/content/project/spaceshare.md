@@ -1,26 +1,29 @@
 ---
 title: 'Space Share'
-description: 'Room-mate finding/matching Website'
+description: 'Roommate-Matching Web App'
 year: 2023
 index: 1
 skills:
-  - ReactJS
-  - HTML
+  - React
   - Tailwind CSS
-  - Java Spring Boot
+  - Spring Boot
   - MySQL
 ---
 ![SpaceShare Home Screen](../../assets/projects/spaceshare_01.jpeg)
 
 ## Description
 
-### Motivation
-There's a high demand of rooms for rent in singapore, and foreign workers and students wants to share rooms to reduce costs. There're property management apps like 99.co, propertyguru, but don't have a target intended for people who wants to share rooms, that is space. The app aims to be a 'matching-like' platform for people who wants to share space with other like-minded ones.
+***Space Share*** is a roommate-matching web app for people in Singapore who want to share a room or flat. It was built by a team as a course project at NUS-ISS.
 
-### What I've done in this project
-- came up with the app Name and drafted out possible user-roles
-- led frontend development, designed the overall look and feel of the app, built the components together with a teammate
-- built dashboard and APIs for admin module
+### Motivation
+
+Rooms for rent are in high demand in Singapore, and many foreign workers and students share rooms to reduce costs. Property platforms such as 99.co and PropertyGuru list rentals, but they aren't designed for people looking for someone to share a space with. Space Share aims to be a matching platform that connects people with compatible roommates.
+
+### My Contributions
+
+- Frontend development: designed the overall look and feel of the app and built the React components together with a teammate.
+- Built the admin module, covering both the dashboard and its Spring Boot APIs.
+- Named the app and drafted the initial user roles.
 
 ---
 
@@ -33,4 +36,4 @@ There's a high demand of rooms for rent in singapore, and foreign workers and st
 
 ---
 
-*Developed with team as part of NUS-ISS CA project.*
+*Developed with a team as part of an NUS-ISS CA project.*
