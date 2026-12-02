@@ -40,13 +40,13 @@ const { projects } = Astro.props;
             )}
           </div>
           {project.links && (
-            <div class="flex items-center gap-4 text-xs text-muted self-end sm:self-auto shrink-0 mt-1">
+            <div class="flex items-center gap-4 text-xs text-muted self-start pl-3.5 sm:pl-0 sm:self-auto shrink-0 mt-1">
               {project.links.map((link) => (
                 <a
                   href={link.url}
                   target="_blank"
                   rel="noreferrer"
-                  class="inline-flex items-center gap-0.5 hover:text-fg transition-colors underline-offset-4 hover:underline"
+                  class="inline-flex items-center gap-0.5 py-3.5 -my-3.5 px-2 -mx-2 hover:text-fg transition-colors underline-offset-4 hover:underline"
                 >
                   {link.name}
                   <svg

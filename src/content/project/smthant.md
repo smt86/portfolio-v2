@@ -4,17 +4,14 @@ description: 'Personal Website'
 year: 2024
 skills:
   - Astro
-  - ReactJS
-  - HTML
+  - TypeScript
   - Tailwind CSS
-  - WordPress
+  - Vercel Functions
 ---
 ## Description
-This is v02 of my portfolio website! Redesigned and revamped, this latest version serves as both a personal hub and a showcase of my projects, offering visitors a comprehensive glimpse into my journey and accomplishments.
+This is the second version of my personal website. It brings together my work experience, featured projects and individual project write-ups.
 
-I added dark mode and expanded the website's functionality by adding additional pages such as "About," "Blog," and "Projects" allowing for a more comprehensive exploration of my background, insights, and past endeavors.
-
-To ensure optimal performance and discoverability, I've implemented server-side rendering (SSR), enhancing the website's SEO capabilities and also enabling the publication of articles in the newly added blog section.
+The site is statically generated with Astro, which keeps pages fast and search-friendly.
 
 *This is the website you're looking at right now!*
 
@@ -24,6 +21,7 @@ To ensure optimal performance and discoverability, I've implemented server-side 
 
 ## Development Log
 ### Year
+- 2026 (removed React, replaced lastfm with spotify api)
 - 2024 (updated user interface)
 - 2023
 

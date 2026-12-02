@@ -50,16 +50,15 @@ const featuredProjects = [
   {
     name: "Ontology of Collective Intelligence",
     description:
-      "Large-scale collaborative ontology platform supporting research in human-AI collaboration, featuring real-time editing, graph visualizations, and scalable knowledge structures.",
+      "Collaborative ontology platform for human-AI collaboration research, with real-time editing, graph visualizations and semantic search.",
     skills: [
-      "Next.js",
       "TypeScript",
-      "Firebase",
+      "Node.js",
+      "Next.js",
       "Firestore",
       "Yjs",
-      "React",
-      "D3.js",
-      "LLMs",
+      "WebSockets",
+      "GCP",
     ],
     slug: "ontology",
     links: [
@@ -74,31 +73,24 @@ const featuredProjects = [
     ],
   },
   {
-    name: "Activity Logging System",
+    name: "Activity Feed Service",
     description:
-      "Migration and redesign of a high-traffic activity logging system from Elasticsearch to PostgreSQL with improved scalability and maintainability.",
+      "Project activity feed with comments, approval requests, mentions and threaded replies, rebuilt as a NestJS service on PostgreSQL to replace an Elasticsearch-backed store.",
     skills: [
-      "PostgreSQL",
       "NestJS",
-      "ExpressJS",
+      "TypeScript",
+      "PostgreSQL",
+      "TypeORM",
       "Elasticsearch",
-      "Database Design",
-      "Data Migration",
+      "Jest",
     ],
     slug: "context",
   },
   {
     name: "CodeMap",
     description:
-      "Research-driven platform for understanding unfamiliar codebases through interactive visualizations, hierarchical exploration, and human-AI collaboration.",
-    skills: [
-      "TypeScript",
-      "React",
-      "LLMs",
-      "OpenAI",
-      "Data Visualization",
-      "Research",
-    ],
+      "Research platform for understanding unfamiliar codebases through interactive visualizations and AI-assisted exploration. Its paper received an ACM SIGSOFT Distinguished Paper Award at ICPC 2026.",
+    skills: ["TypeScript", "React", "Zustand", "Graphviz", "OpenAI API"],
     slug: "codemap",
     links: [
       {
@@ -122,12 +114,16 @@ const featuredProjects = [
           </h1>
         </div>
         <p class="text-base font-normal text-fg">
-          Software Engineer at <a
+          Software Engineer at{" "}
+          <a
             href="https://m3s.mit.edu/"
             target="_blank"
             rel="noreferrer"
-            class="inline-link">SMART M3S</a
-          >, building software and tools for human-AI collaboration.
+            class="inline-link"
+          >
+            SMART M3S
+          </a>
+          , building software and tools for human-AI collaboration.
         </p>
         <div class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
           <a
@@ -208,9 +204,9 @@ const featuredProjects = [
   </Section>
   <!-- PROJECTS ENDS -->
 
-  <!-- EXPERIENCE STARTS -->
-  <Section title="Experience" circle="#F24822">
+  <!-- BACKGROUND STARTS -->
+  <Section title="Background" circle="#F24822">
     <ExperienceList entries={experience} />
   </Section>
-  <!-- EXPERIENCE ENDS -->
+  <!-- BACKGROUND ENDS -->
 </Layout>
