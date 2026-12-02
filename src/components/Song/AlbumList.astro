@@ -1,6 +1,6 @@
 ---
 /**
- * Recent scrobbles from Last.fm, fetched in the browser on every visit.
+ * Recent Spotify scrobbles, fetched in the browser from serverless function in api/spotify.js
  */
 ---
 
@@ -32,7 +32,7 @@
   <!-- Row template, cloned per track by the script -->
   <template data-row>
     <li>
-      <div class="flex items-center gap-3 py-3">
+      <a data-link target="_blank" rel="noreferrer" class="flex items-center gap-3 py-3">
         <img
           class="w-12 h-12 rounded-md object-cover flex-shrink-0 bg-surface"
           width="48"
@@ -49,7 +49,7 @@
           </h3>
           <p class="text-xs text-muted truncate" data-artist></p>
         </div>
-      </div>
+      </a>
     </li>
   </template>
 </div>
@@ -126,41 +126,12 @@
 </style>
 
 <script>
-  import { LASTFM_API_KEY, LASTFM_USER } from "../../constants";
-
-  const API = "https://ws.audioscrobbler.com/2.0/";
-  // Last.fm returns this generic grey image when it has no cover for a track.
-  const PLACEHOLDER = "2a96cbd8b46e442fc41c2b86b821562f";
-  const FETCH_COUNT = 15;
-  const SHOW_COUNT = 5;
-
-  type RecentTrack = {
+  type NowTrack = {
     name: string;
-    artist: { "#text": string };
-    image: { size: string; "#text": string }[];
-    "@attr"?: { nowplaying?: string };
-  };
-
-  const lastfm = async (params: Record<string, string>) => {
-    const query = new URLSearchParams({ ...params, api_key: LASTFM_API_KEY ?? "", format: "json" });
-    const res = await fetch(`${API}?${query}`);
-    if (!res.ok) throw new Error(`Last.fm ${params.method} failed: ${res.status}`);
-    return res.json();
-  };
-
-  const largeImage = (images: { size: string; "#text": string }[] | undefined) => {
-    const url = images?.find((img) => img.size === "large")?.["#text"] ?? "";
-    return url && !url.includes(PLACEHOLDER) ? url : "";
-  };
-
-  // Fallback cover lookup for tracks whose bundled image is the placeholder
-  const coverFromTrackInfo = async (artist: string, track: string) => {
-    try {
-      const info = await lastfm({ method: "track.getInfo", artist, track });
-      return largeImage(info?.track?.album?.image);
-    } catch {
-      return "";
-    }
+    artist: string;
+    image: string;
+    url: string;
+    nowPlaying: boolean;
   };
 
   const render = async (root: HTMLElement) => {
@@ -173,50 +144,30 @@
     const template = root.querySelector<HTMLTemplateElement>("template[data-row]")!;
 
     try {
-      const data = await lastfm({
-        method: "user.getrecenttracks",
-        user: LASTFM_USER,
-        limit: String(FETCH_COUNT),
-      });
-      const all: RecentTrack[] = data?.recenttracks?.track ?? [];
+      const res = await fetch("/api/spotify");
+      if (!res.ok) throw new Error(`Request failed: ${res.status}`);
+      const { tracks }: { tracks: NowTrack[] } = await res.json();
 
-      // Keep the first unique songs so one album on repeat does not fill the list
-      const seen = new Set<string>();
-      const unique: RecentTrack[] = [];
-      for (const track of all) {
-        const key = `${track.name}::${track.artist["#text"]}`;
-        if (seen.has(key)) continue;
-        seen.add(key);
-        unique.push(track);
-        if (unique.length >= SHOW_COUNT) break;
-      }
-
-      if (unique.length === 0) {
+      if (tracks.length === 0) {
         show("empty");
         return;
       }
 
-      const rows = await Promise.all(
-        unique.map(async (track) => {
-          const artist = track.artist["#text"];
-          const image = largeImage(track.image) || (await coverFromTrackInfo(artist, track.name));
-          return { name: track.name, artist, image, nowPlaying: track["@attr"]?.nowplaying === "true" };
-        })
-      );
-
-      for (const row of rows) {
+      for (const track of tracks) {
         const node = template.content.firstElementChild!.cloneNode(true) as HTMLLIElement;
+        const link = node.querySelector<HTMLAnchorElement>("[data-link]")!;
+        if (track.url) link.href = track.url;
         const img = node.querySelector("img")!;
-        img.src = row.image;
-        img.alt = row.name;
-        node.querySelector("[data-name]")!.textContent = row.name;
-        node.querySelector("[data-artist]")!.textContent = row.artist;
-        if (row.nowPlaying) (node.querySelector("[data-now]") as HTMLElement).hidden = false;
+        img.src = track.image;
+        img.alt = track.name;
+        node.querySelector("[data-name]")!.textContent = track.name;
+        node.querySelector("[data-artist]")!.textContent = track.artist;
+        if (track.nowPlaying) (node.querySelector("[data-now]") as HTMLElement).hidden = false;
         list.appendChild(node);
       }
       show("list");
     } catch (error) {
-      console.error("[AlbumList] Could not load Last.fm tracks:", error);
+      console.error("[AlbumList] Could not load Spotify tracks:", error);
       show("empty");
     }
   };
