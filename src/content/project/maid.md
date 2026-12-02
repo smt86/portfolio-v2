@@ -1,11 +1,11 @@
 ---
 title: "Maid"
-description: "A DiscordJS Bot"
+description: "A discord.js Bot"
 year: 2017
 skills:
   - JavaScript
-  - NodeJS
-  - DiscordJS
+  - Node.js
+  - discord.js
 links:
   - name: GitHub
     url: https://github.com/smt86/maid_v3

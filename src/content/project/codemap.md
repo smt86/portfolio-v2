@@ -5,11 +5,9 @@ year: 2025
 skills:
   - TypeScript
   - React
-  - LLMs
-  - OpenAI
-  - Data Visualization
-  - Human-AI Collaboration
-  - Research
+  - Zustand
+  - Graphviz
+  - OpenAI API
 links:
   - name: Website
     url: https://gaojie058.github.io/code-map/

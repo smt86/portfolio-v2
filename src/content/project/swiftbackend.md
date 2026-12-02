@@ -8,8 +8,7 @@ skills:
   - Spring Boot
   - Go
   - TypeScript
-  - Microservices
-  - API Gateway
+  - Next.js
 ---
 
 ## Description

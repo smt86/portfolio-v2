@@ -1,16 +1,17 @@
 ---
 title: 'Ontology of Collective Intelligence'
-description: 'Large-scale Collaborative Knowledge Platform'
+description: 'Collaborative Knowledge Platform'
 year: 2025
 index: 0
 skills:
-  - Next.js
   - TypeScript
-  - Firebase
+  - Node.js
+  - Next.js
   - Firestore
   - Yjs
-  - D3.js
-  - LLMs
+  - WebSockets
+  - Jest
+  - GCP
 links:
   - name: Website
     url: https://ontology.mit.edu/landing#paper
@@ -20,20 +21,22 @@ links:
 
 ## Description
 
-***Ontology of Collective Intelligence*** is a large-scale knowledge platform developed as part of my work at [SMART M3S](https://m3s.mit.edu/). It enables researchers and collaborators to create, organize, and explore structured knowledge related to work activities, processes, actors, and human-AI collaboration.
+***Ontology of Collective Intelligence*** is a collaborative knowledge platform developed as part of my work at [SMART M3S](https://m3s.mit.edu/). It enables researchers and collaborators to create, organize, and explore structured knowledge related to work activities, processes, actors, and human-AI collaboration.
 
-The platform supports collaborative editing, graph and hierarchy visualizations, semantic search, and AI-assisted workflows for managing a knowledge base containing hundreds of thousands of interconnected entities.
+The platform supports collaborative editing, graph and hierarchy visualizations, semantic search, and AI-assisted workflows for managing a knowledge base containing tens of thousands of interconnected entities.
 
 ### Motivation
 
-One aspect of software engineering that I enjoy is working on systems that continue to evolve as they grow. As the ontology expanded, challenges emerged around performance, scalability, collaboration, and data organization. This project gave me the opportunity to work on these problems while contributing to research in human-AI collaboration.
+The ontology is a shared map of work activities, built so researchers can study how people and AI work together. Many people edit it at the same time, so it has to stay consistent as it grows.
+
+What I enjoy about the project is that it keeps growing, and each stage of growth has forced a rethink of how the data is stored, loaded and kept in sync.
 
 ### Features
 
 - real-time collaborative editing with conflict-safe synchronization
 - graph and hierarchy visualizations for exploring large knowledge structures
 - AI-assisted content generation and workflow support
-- scalable architecture supporting hundreds of thousands of entities
+- on-demand data loading designed to scale well beyond the current size
 - semantic search and knowledge discovery tools
 - collaborative workflows for researchers and domain experts
 
@@ -43,7 +46,7 @@ One aspect of software engineering that I enjoy is working on systems that conti
 
 ### Large Ontology Structures
 
-As the ontology grew to hundreds of thousands of entities, loading the entire structure into the browser became impractical. To address this, I redesigned data access patterns to fetch only relevant portions of the ontology on demand.
+As the ontology grew to tens of thousands of entities, loading the entire structure into the browser became impractical. To address this, I redesigned data access patterns to fetch only relevant portions of the ontology on demand.
 
 ### Firestore Document Limits
 
@@ -51,4 +54,8 @@ Firestore's document size limitations required restructuring how tree and graph 
 
 ### Real-Time Collaboration
 
-Supporting collaborative editing required integrating Yjs while ensuring changes remained synchronized and persisted correctly across multiple users.
+Supporting collaborative editing required integrating Yjs while ensuring changes remained synchronized and persisted correctly across multiple users. Worked on the WebSocket sync server that persists edits to Firestore and keeps inherited text in sync across related entities, and later fixed document initialization bugs and a memory leak caused by locks that were never released.
+
+### Server-Side Writes
+
+Edits to the hierarchy were originally written to Firestore straight from the browser, which made multi-document changes hard to keep consistent. I moved these writes behind server-side API endpoints, replaced full-subtree walks with indexed queries when propagating changes, and added Jest tests for the underlying model.
